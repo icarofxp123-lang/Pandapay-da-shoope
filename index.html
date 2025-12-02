@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finpay</title>
+
+    <link href="style.css" type="text/css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+   <script>
+function animarNumero(elemento) {
+  const valorFinal = parseFloat(elemento.getAttribute("data-valor"));
+  const sufixo = elemento.getAttribute("data-sufixo") || "";
+  const prefixo = elemento.getAttribute("data-prefixo") || "";
+
+  let valorAtual = 0;
+  const duracao = 1500; // duração total da animação (1,5s)
+  const fps = 60;
+  const incremento = valorFinal / (duracao / fps);
+
+  const animacao = setInterval(() => {
+    valorAtual += incremento;
+
+    if (valorAtual >= valorFinal) {
+      valorAtual = valorFinal;
+      clearInterval(animacao);
+    }
+
+    let texto;
+
+    // 👉 Se for número com % (decimal)
+    if (sufixo === "%") {
+      texto = prefixo + valorAtual.toFixed(2) + sufixo;
+    } 
+    // 👉 Se for 64k+ (milhares)
+    else if (valorFinal >= 1000 && sufixo.includes("k")) {
+      texto = prefixo + Math.floor(valorAtual / 1000) + sufixo;
+    }
+    // 👉 Para números normais (1800+)
+    else {
+      texto = prefixo + valorAtual.toFixed(0) + sufixo;
+    }
+
+    elemento.textContent = texto;
+
+  }, 1000 / fps);
+}
+
+window.onload = () => {
+  const numeros = document.querySelectorAll(".numero");
+  numeros.forEach(num => animarNumero(num));
+};
+</script>
+ <meta name="https://youtu.be/SALL0IdKFx8?si=Zra8j0Ipxj54PpP9" content="@diegosheipado"> 
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<section class="navbar">
+  <div class="navbar-cx">
+    <nav>
+      <div class="logo">
+        <img src="./img/logo.jpg" height="24">
+        <span>PandaPay</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-login">Entrar</button>
+        <button class="btn-create">Criar conta</button>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<!-- Subtítulo -->
+<span class="section-subtitle">PANDAPAY · PIX FEITO PARA QUEM VENDE</span>
+
+<!-- Título -->
+<h1 class="section-title">
+  Venda por link próprio, API ou streaming com metas no OBS.
+</h1>
+
+<!-- Texto -->
+<p class="section-text">
+  Crie links com sua marca, integre nossa API e ative widgets no OBS Studio em minutos.
+  Taxas a partir de 2,19%, repasses D+0 e programa de recompensas para quem escala com Pix.
+</p>
+
+<!-- Box verde -->
+<div class="container">
+  <div class="box">Taxas a partir de 2,19% • Pulseira 10k garantida</div>
+</div>
+
+<!-- Botões -->
+<div class="buttons">
+  <a href="#" type="button" class="button-abrir">abrir conta agora</a>
+
+  <a href="#" type="button" class="button-falar">
+    falar com <br> especialista
+  </a>
+</div>
+
+<!-- Números -->
+<div class="number">
+  <div class="flex">
+
+    <div class="tx">
+      <h2 class="tx-h2 numero" data-valor="2.19" data-prefixo="" data-sufixo="%">0%</h2>
+      <p class="tx-p">Taxa Minima Por Pix</p>
+    </div>
+
+    <div class="dowlond">
+      <h2 class="dowlond-h2 numero" data-valor="64000" data-prefixo="" data-sufixo="k+">0</h2>
+      <p class="dowlond-p">links próprios ativos</p>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="meta">
+    <h2 class="meta-h2 numero" data-valor="1800" data-prefixo="" data-sufixo="+">0</h2>
+    <p class="meta-p">Streamers com metas</p>
+  </div>
+ 
+
+</body>
+</html>
